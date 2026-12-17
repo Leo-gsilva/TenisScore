@@ -82,6 +82,7 @@ struct MatchView: View {
         .toolbarTitleDisplayMode(.inline)
         .onAppear {
             isVisible = true
+            ExternalDisplayManager.shared.registerMatchViewModel(viewModel)
             if scenePhase == .active {
                 viewModel.startTimer()
             }
