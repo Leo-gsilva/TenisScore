@@ -39,6 +39,41 @@ final class MatchViewModel {
 
     /// Whether the match is over.
     var isFinished: Bool { match.isFinished }
+
+    /// Whether the teams should switch court sides (after odd total games played).
+    var shouldSwitchSides: Bool { match.score.gamesPlayed % 2 == 1 }
+
+    /// Current match status headline.
+    var statusTitle: String {
+        winner.map { "\(match.teamName(for: $0)) venceu!" } ?? "Partida em andamento"
+    }
+
+    /// The side serving the current game.
+    var servingSide: Side { match.whoServes }
+
+    /// Games won in each completed set, in order.
+    var completedSets: [Score.SetScore] { match.score.completedSets }
+
+    /// Total match duration formatted as HH:mm:ss.
+    var formattedTotalDuration: String { formattedElapsedTime(at: .now) }
+
+    /// Display name for a side.
+    func teamName(for side: Side) -> String {
+        match.teamName(for: side)
+    }
+
+    /// Formatted player names for a side.
+    func playersText(for side: Side) -> String {
+        (side == .a ? match.teamA : match.teamB).joined(separator: " · ")
+    }
+
+    /// Formatted serving team and first player name.
+    func serverDisplayText(separator: String = " · ") -> String {
+        let server = match.whoServes
+        let servingPlayers = server == .a ? match.teamA : match.teamB
+        let detail = servingPlayers.first.map { "\(separator)\($0)" } ?? ""
+        return "\(match.teamName(for: server))\(detail)"
+    }
     
     /// Initialize match timer
     func startTimer(at date: Date = .now) {
