@@ -8,6 +8,9 @@ import SwiftUI
     /// The router is declared as `@State` so SwiftUI can react to
     /// whenever the navigation state changes.
         @State private var router = AppRouter()
+    
+    
+        @State private var themeStore = ThemeStore()
 
     /// This `init()` is to set the largeTitleText and titleTextAttributes to color white
     init() {
@@ -35,6 +38,7 @@ import SwiftUI
                 }
             }
             .environment(router)
+            .environment(themeStore)
             .modelContainer(Persistence.container)
         }
     }

@@ -13,6 +13,7 @@ struct HomeView: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(ThemeStore.self) private var themeStore
 
     @State private var viewModel = HomeViewModel()
     @State private var showDeleteError = false
@@ -163,7 +164,7 @@ struct HomeView: View {
             contentBounds = bounds
         }
         .background {
-            AppBackgroundImg(Image(.appBackgroundImg))
+            AppBackgroundImg(Image("\(themeStore.theme.imageName)"))
         }
     }
 }
@@ -198,4 +199,5 @@ private struct CollapsingTitleLayout: Layout {
     }
     .modelContainer(for: Match.self, inMemory: true)
     .environment(AppRouter())
+    .environment(ThemeStore())
 }
