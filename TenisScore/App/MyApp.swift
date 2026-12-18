@@ -36,6 +36,19 @@ import SwiftUI
             }
             .environment(router)
             .modelContainer(Persistence.container)
+            .onChange(of: router.path) { _, newPath in
+                ExternalDisplayManager.shared.sync(with: newPath.last)
+            }
+            .sceneAccessory {
+                ExternalNonInteractiveAccessory(
+                isEnabled: Binding(
+                               get: { ExternalDisplayManager.shared.isCustomDisplayEnabled },
+                               set: { ExternalDisplayManager.shared.isCustomDisplayEnabled = $0 }
+                                )
+                ) {
+                    ScreenManager()
+                }
+            }
         }
     }
 }

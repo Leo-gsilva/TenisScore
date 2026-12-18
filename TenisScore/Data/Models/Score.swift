@@ -27,6 +27,16 @@ import Foundation
 /// - Note: `Score` does not know when the match is over and keeps counting any point
 ///  it receives. ``Match/winner`` is what decides the match.
 nonisolated class Score {
+    /// Games won by each side in a completed set.
+    struct SetScore: Equatable {
+        let a: Int
+        let b: Int
+
+        func games(for side: Side) -> Int {
+            side == .a ? a : b
+        }
+    }
+
     /// Points of side A and side B in the current game or tie-break.
     private(set) var pointA = 0, pointB = 0
 
@@ -35,6 +45,9 @@ nonisolated class Score {
     
     /// Sets won by side A and side B.
     private(set) var setA = 0, setB = 0
+
+    /// Games won by each side in each completed set, in order.
+    private(set) var completedSets: [SetScore] = []
     
     /// Whether sets are decided by a tie-break at 6-6.
     private let usesTieBreak: Bool
@@ -88,6 +101,7 @@ nonisolated class Score {
     /// which wins the set 7-6 without the usual lead of 2 games.
     private func setWon(byTieBreak: Bool) {
         guard byTieBreak || (max(gameA, gameB) >= 6 && abs(gameA - gameB) >= 2) else { return }
+        completedSets.append(SetScore(a: gameA, b: gameB))
         if gameA > gameB { setA += 1 } else { setB += 1 }
         gameA = 0
         gameB = 0

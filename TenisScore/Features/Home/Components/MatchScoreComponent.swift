@@ -8,28 +8,13 @@ import SwiftUI
 
 /// Component for the team color square with team name and score.
 struct MatchScoreComponent: View {
-    public enum TeamColor {
-        case blue
-        case red
-
-        var backgroundColor: Color {
-            switch self {
-            case .blue:
-                return .team1
-            case .red:
-                return .team2
-            }
-        }
-    }
-
+    
     private let side: Side
     private let match: Match
-    private let teamColor: TeamColor
 
-    init(match: Match, side: Side, teamColor: TeamColor) {
-        self.match = match
-        self.side = side
-        self.teamColor = teamColor
+    init(match: Match, side: Side) {
+            self.match = match
+            self.side = side
     }
 
     var matchSide: [String] {
@@ -61,9 +46,9 @@ struct MatchScoreComponent: View {
         .padding()
         .background {
             RoundedRectangle(cornerRadius: 30)
-                .fill(teamColor.backgroundColor)
+                .fill(side.color)
                 .glassEffect(
-                    .regular.tint(teamColor.backgroundColor),
+                    .regular.tint(side.color),
                     in: .rect(cornerRadius: 30)
                 )
         }
