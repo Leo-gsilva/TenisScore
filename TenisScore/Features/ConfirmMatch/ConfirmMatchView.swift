@@ -115,10 +115,10 @@ struct ConfirmMatchViewComponent: View {
                         .padding(.vertical, 8)
 
                     HStack(spacing: 16) {
-                        ScoreTeamCard(match: match, side: .a, teamColor: .blue)
+                        ScoreTeamCard(match: match, side: .a)
                             .aspectRatio(1, contentMode: .fit)
 
-                        ScoreTeamCard(match: match, side: .b, teamColor: .red)
+                        ScoreTeamCard(match: match, side: .b)
                             .aspectRatio(1, contentMode: .fit)
                     }
                 }
