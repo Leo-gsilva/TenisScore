@@ -10,97 +10,96 @@ import SwiftUI
 /// View for the user set the match configurations and add player names to create a ``Match``
 struct NewMatchView: View {
     @Environment(AppRouter.self) private var router
-
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    
     @State private var draft = NewMatchDraft()
-
+    
     private let verticalFieldPadding: CGFloat = 12
     private let horizontalFieldPadding: CGFloat = 15
-
+    
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading) {
-                FormSectionTitle("Defina a quantidade de Sets e Jogadores")
-
-                HStack {
-                    Text("Número de sets")
-                        .foregroundStyle(
-                            .text
-                        )
-                    Spacer()
-                    Picker("Sets", selection: $draft.bestOf) {
-                        ForEach(MatchRules.BestOf.allCases) {
-                            Text($0.name)
-                                .foregroundStyle(
-                                    .text
-                                )
-                        }
-                    }
-                }
-                .padding(.vertical, verticalFieldPadding)
-                .padding(.horizontal, horizontalFieldPadding)
-                .glassEffect(.regular.interactive(false), in: .rect(cornerRadius: 30))
-                .padding(.bottom)
-
-                HStack {
-                    Text("Modalidade")
-                        .foregroundStyle(.text)
-                    Spacer()
-                    Picker("Modalidade", selection: $draft.format) {
-                        ForEach(MatchFormat.allCases, id: \.self) { format in
-                            Text(format.name).tag(format)
-                        }
-                    }
-                }
-                .padding(.vertical, verticalFieldPadding)
-                .padding(.horizontal, horizontalFieldPadding)
-                .glassEffect(.regular, in: .rect(cornerRadius: 30))
-            }
-            .padding()
-
-            TeamFields(draft: $draft)
-                .padding()
-
-
-            if draft.format.playersPerTeam > 1 {
+            VStack(spacing: 0) {
                 VStack(alignment: .leading) {
-                    Toggle(isOn: $draft.randomTeamPlayers) {
-                        Text("Sortear membros dos times")
-                            .foregroundStyle(
-                                .text
-                            )
+                    FormSectionTitle("Defina a quantidade de Sets e Jogadores")
+                    
+                    HStack {
+                        Text("Número de sets")
+                            .foregroundStyle(.text)
+                        Spacer()
+                        Picker("Sets", selection: $draft.bestOf) {
+                            ForEach(MatchRules.BestOf.allCases) {
+                                Text($0.name)
+                                    .foregroundStyle(.text)
+                            }
+                        }
+                    }
+                    .padding(.vertical, verticalFieldPadding)
+                    .padding(.horizontal, horizontalFieldPadding)
+                    .glassEffect(.regular.interactive(false), in: .rect(cornerRadius: 30))
+                    .padding(.bottom)
+                    
+                    HStack {
+                        Text("Modalidade")
+                            .foregroundStyle(.text)
+                        Spacer()
+                        Picker("Modalidade", selection: $draft.format) {
+                            ForEach(MatchFormat.allCases, id: \.self) { format in
+                                Text(format.name).tag(format)
+                            }
+                        }
                     }
                     .padding(.vertical, verticalFieldPadding)
                     .padding(.horizontal, horizontalFieldPadding)
                     .glassEffect(.regular, in: .rect(cornerRadius: 30))
-                    .padding(.bottom, 7)
-
-                    Text(
-                        "Caso não selecione essa opção, as equipes serão distribuídas em ordem de inserção dos jogadores."
-                    )
-                    .font(.caption2)
-                    .foregroundStyle(.titleBtnText)
                 }
                 .padding()
-                .transition(.opacity)
-            }
-
-            VStack(alignment: .leading) {
-                Toggle(isOn: $draft.randomServe) {
-                    Text("Saque aleatório")
-                        .foregroundStyle(
-                            .text
+                
+                TeamFields(draft: $draft)
+                    .padding()
+                
+                if draft.format.playersPerTeam > 1 {
+                    VStack(alignment: .leading) {
+                        Toggle(isOn: $draft.randomTeamPlayers) {
+                            Text("Sortear membros dos times")
+                                .foregroundStyle(.text)
+                        }
+                        .padding(.vertical, verticalFieldPadding)
+                        .padding(.horizontal, horizontalFieldPadding)
+                        .glassEffect(.regular, in: .rect(cornerRadius: 30))
+                        .padding(.bottom, 7)
+                        
+                        Text(
+                            "Caso não selecione essa opção, as equipes serão distribuídas em ordem de inserção dos jogadores."
                         )
+                        .font(.caption2)
+                        .foregroundStyle(.titleBtnText)
+                    }
+                    .padding()
+                    .transition(.opacity)
                 }
-                .padding(.vertical, verticalFieldPadding)
-                .padding(.horizontal, horizontalFieldPadding)
-                .glassEffect(.regular, in: .rect(cornerRadius: 30))
+                
+                VStack(alignment: .leading) {
+                    Toggle(isOn: $draft.randomServe) {
+                        Text("Saque aleatório")
+                            .foregroundStyle(.text)
+                    }
+                    .padding(.vertical, verticalFieldPadding)
+                    .padding(.horizontal, horizontalFieldPadding)
+                    .glassEffect(.regular, in: .rect(cornerRadius: 30))
+                }
+                .padding(.horizontal)
+                
+                ConfirmButton("Continuar") {
+                    router.push(.confirmMatchView(match: draft.makeMatch()))
+                }
+                .padding()
             }
-            .padding(.horizontal)
-
-            ConfirmButton("Continuar") {
-                router.push(.confirmMatchView(match: draft.makeMatch()))
+            .containerRelativeFrame(.horizontal) { width, _ in
+                sizeClass == .regular ? min(width * 0.72, 820) : width
             }
-            .padding()
+            .frame(maxWidth: .infinity)
+            .padding(.top, sizeClass == .regular ? 24 : 0)
         }
         .scrollDismissesKeyboard(.immediately)
         .background {
@@ -115,11 +114,11 @@ struct NewMatchView: View {
 /// Component for the title section of the form to create and configure a new ``Match``
 struct FormSectionTitle: View {
     let text: String
-
+    
     init(_ text: String) {
         self.text = text
     }
-
+    
     var body: some View {
         Text(text)
             .font(.subheadline)
@@ -129,7 +128,7 @@ struct FormSectionTitle: View {
 }
 
 #Preview {
-    NavigationView {
+    NavigationStack {
         NewMatchView()
     }
     .environment(AppRouter())

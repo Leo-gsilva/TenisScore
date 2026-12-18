@@ -7,7 +7,7 @@
 
 import Foundation
 import Testing
-@testable import TenisScore
+@testable import LoveTennis
 
 @MainActor
 @Suite("Scoring Tests")
