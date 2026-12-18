@@ -9,12 +9,10 @@ import ConfettiSwiftUI
 import SwiftUI
 
 struct ExternalEndStageView: View {
-    let match: Match
+    let viewModel: MatchViewModel
     let result: StageResult
 
     @State private var trigger: Int = 0
-
-    private static let serveLabelColor = Color(red: 0.24, green: 0.38, blue: 0.21)
 
     var body: some View {
         GeometryReader { proxy in
@@ -31,7 +29,7 @@ struct ExternalEndStageView: View {
 
                 VStack(spacing: unit * 0.36) {
                     ExternalWinnerCard(
-                        match: match,
+                        viewModel: viewModel,
                         result: result,
                         unit: unit
                     )
@@ -58,39 +56,20 @@ struct ExternalEndStageView: View {
 
     @ViewBuilder
     private func nextStageCapsule(unit: CGFloat) -> some View {
-        let servingPlayers = match.whoServes == .a ? match.teamA : match.teamB
-        let serverDetail = servingPlayers.first.map { " - \($0)" } ?? ""
-
         HStack(spacing: unit * 0.28) {
-            if result.stage == .match {
-                Text("Partida encerrada:")
-                    .font(.system(size: unit * 0.28, weight: .semibold))
-                    .foregroundStyle(Self.serveLabelColor)
+            Text("Saque do próximo Game:")
+                .font(.system(size: unit * 0.28, weight: .semibold))
+                .foregroundStyle(.text)
 
-                HStack(spacing: unit * 0.12) {
-                    Text("\(match.teamName(for: result.winner)) venceu")
-                    Image(systemName: "tennisball.fill")
-                }
-                .font(.system(size: unit * 0.28, weight: .bold))
-                .foregroundStyle(.white)
-                .padding(.horizontal, unit * 0.28)
-                .padding(.vertical, unit * 0.12)
-                .background(Capsule().fill(result.winner.color))
-            } else {
-                Text("Saque do próximo Game:")
-                    .font(.system(size: unit * 0.28, weight: .semibold))
-                    .foregroundStyle(Self.serveLabelColor)
-
-                HStack(spacing: unit * 0.12) {
-                    Text("\(match.teamName(for: match.whoServes))\(serverDetail)")
-                    Image(systemName: "figure.tennis")
-                }
-                .font(.system(size: unit * 0.28, weight: .bold))
-                .foregroundStyle(.white)
-                .padding(.horizontal, unit * 0.28)
-                .padding(.vertical, unit * 0.12)
-                .background(Capsule().fill(match.whoServes.color))
+            HStack(spacing: unit * 0.12) {
+                Text(viewModel.serverDisplayText(separator: " - "))
+                Image(systemName: "figure.tennis")
             }
+            .font(.system(size: unit * 0.28, weight: .bold))
+            .foregroundStyle(.white)
+            .padding(.horizontal, unit * 0.28)
+            .padding(.vertical, unit * 0.12)
+            .background(Capsule().fill(viewModel.servingSide.color))
         }
         .lineLimit(1)
         .minimumScaleFactor(0.6)
@@ -116,7 +95,7 @@ struct ExternalEndStageView: View {
     let _ = (0..<4).forEach { _ in viewModel.addPoint(.a) }
 
     ExternalEndStageView(
-        match: match,
+        viewModel: viewModel,
         result: StageResult(stage: .game(number: 1), winner: .a)
     )
 }

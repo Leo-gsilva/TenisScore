@@ -7,17 +7,9 @@
 import SwiftUI
 
 struct ExternalWinnerCard: View {
-    let match: Match
+    let viewModel: MatchViewModel
     let result: StageResult
     var unit: CGFloat = 60
-
-    private var winningPlayers: [String] {
-        result.winner == .a ? match.teamA : match.teamB
-    }
-
-    private var shouldSwitchSides: Bool {
-        match.score.gamesPlayed % 2 == 1
-    }
 
     var body: some View {
         let outerPadding = unit * 0.36
@@ -27,13 +19,13 @@ struct ExternalWinnerCard: View {
         VStack(spacing: 0) {
             HStack(spacing: unit * 0.4) {
                 VStack(alignment: .leading, spacing: unit * 0.14) {
-                    Text("Vitória de \(match.teamName(for: result.winner))")
+                    Text("Vitória de \(viewModel.teamName(for: result.winner))")
                         .font(.system(size: unit * 0.56, weight: .bold))
                         .foregroundStyle(.white)
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
 
-                    Text(winningPlayers.joined(separator: " · "))
+                    Text(viewModel.playersText(for: result.winner))
                         .font(.system(size: unit * 0.34, weight: .regular))
                         .foregroundStyle(.white.opacity(0.95))
                         .lineLimit(1)
@@ -54,7 +46,7 @@ struct ExternalWinnerCard: View {
                     .fill(result.winner.color)
             )
 
-            if shouldSwitchSides {
+            if viewModel.shouldSwitchSides {
                 Text("Troquem o lado da quadra")
                     .font(.system(size: unit * 0.32, weight: .medium))
                     .foregroundStyle(Color("TextWhiteBg"))
@@ -91,7 +83,7 @@ struct ExternalWinnerCard: View {
         ZStack {
 
             ExternalWinnerCard(
-                match: match,
+                viewModel: viewModel,
                 result: StageResult(stage: .game(number: 1), winner: .a),
                 unit: unit
             )

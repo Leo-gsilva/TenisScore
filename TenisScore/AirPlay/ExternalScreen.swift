@@ -7,6 +7,6 @@
 enum ExternalScreen {
     case waiting
     case match(MatchViewModel)
-    case endStage(Match, StageResult)
-    case confirm(Match) 
+    case endStage(MatchViewModel, StageResult)
+    case matchFinished(MatchViewModel, StageResult)
 }

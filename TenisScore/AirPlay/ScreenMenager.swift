@@ -18,11 +18,11 @@ struct ScreenMenager: View {
         case .match(let viewModel):
             ExternalMatchContainerView(viewModel: viewModel)
             
-        case .endStage(let match, let result):
-            ExternalEndStageView(match: match, result: result)
+        case .endStage(let viewModel, let result):
+            ExternalEndStageView(viewModel: viewModel, result: result)
             
-        case .confirm(let match):
-            ConfirmMatchViewComponent(match: match)
+        case .matchFinished(let viewModel, let result):
+            ExternalWinnerMatchView(viewModel: viewModel, result: result)
         }
     }
     
