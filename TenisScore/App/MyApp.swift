@@ -46,7 +46,7 @@ import SwiftUI
                                set: { ExternalDisplayManager.shared.isCustomDisplayEnabled = $0 }
                                 )
                 ) {
-                    ScreenMenager()
+                    ScreenManager()
                 }
             }
         }
