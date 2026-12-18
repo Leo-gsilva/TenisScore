@@ -38,11 +38,11 @@ final class ExternalDisplayManager {
             }
 
         case .endStageView(let match, let result) where !match.isCancelled:
-            screen = .endStage(match, result)
-
-        case .confirmMatchView(let match) where !match.isCancelled:
-            activeMatchViewModel = nil
-            screen = .confirm(match)
+            let viewModel = (activeMatchViewModel?.match === match ? activeMatchViewModel : nil)
+                ?? MatchViewModel(match: match)
+            screen = result.stage == .match
+                ? .matchFinished(viewModel, result)
+                : .endStage(viewModel, result)
 
         default:
             activeMatchViewModel = nil
