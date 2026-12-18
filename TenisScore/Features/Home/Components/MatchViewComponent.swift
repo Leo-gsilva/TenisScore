@@ -89,9 +89,9 @@ struct bodySectionCard: View {
                 .foregroundStyle(.text)
             
             HStack(spacing: 12) {
-                MatchScoreComponent(match: match, side: .a, teamColor: .red)
+                MatchScoreComponent(match: match, side: .a)
                     .frame(maxHeight: .infinity)
-                MatchScoreComponent(match: match, side: .b, teamColor: .blue)
+                MatchScoreComponent(match: match, side: .b)
                     .frame(maxHeight: .infinity)
             }
             .fixedSize(horizontal: false, vertical: true)
