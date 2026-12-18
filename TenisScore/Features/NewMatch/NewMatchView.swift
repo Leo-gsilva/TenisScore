@@ -14,6 +14,10 @@ struct NewMatchView: View {
     
     @State private var draft = NewMatchDraft()
     
+    private var isRegular: Bool {
+        sizeClass == .regular
+    }
+    
     private let verticalFieldPadding: CGFloat = 12
     private let horizontalFieldPadding: CGFloat = 15
     
@@ -25,6 +29,7 @@ struct NewMatchView: View {
                     
                     HStack {
                         Text("Número de sets")
+                            .font(isRegular ? .title3 : .body)
                             .foregroundStyle(.text)
                         Spacer()
                         Picker("Sets", selection: $draft.bestOf) {
@@ -41,6 +46,7 @@ struct NewMatchView: View {
                     
                     HStack {
                         Text("Modalidade")
+                            .font(isRegular ? .title3 : .body)
                             .foregroundStyle(.text)
                         Spacer()
                         Picker("Modalidade", selection: $draft.format) {
@@ -62,6 +68,7 @@ struct NewMatchView: View {
                     VStack(alignment: .leading) {
                         Toggle(isOn: $draft.randomTeamPlayers) {
                             Text("Sortear membros dos times")
+                                .font(isRegular ? .title3 : .body)
                                 .foregroundStyle(.text)
                         }
                         .padding(.vertical, verticalFieldPadding)
@@ -72,7 +79,7 @@ struct NewMatchView: View {
                         Text(
                             "Caso não selecione essa opção, as equipes serão distribuídas em ordem de inserção dos jogadores."
                         )
-                        .font(.caption2)
+                        .font(isRegular ? .footnote : .caption)
                         .foregroundStyle(.titleBtnText)
                     }
                     .padding()
@@ -82,6 +89,7 @@ struct NewMatchView: View {
                 VStack(alignment: .leading) {
                     Toggle(isOn: $draft.randomServe) {
                         Text("Saque aleatório")
+                            .font(isRegular ? .title3 : .body)
                             .foregroundStyle(.text)
                     }
                     .padding(.vertical, verticalFieldPadding)
@@ -96,10 +104,10 @@ struct NewMatchView: View {
                 .padding()
             }
             .containerRelativeFrame(.horizontal) { width, _ in
-                sizeClass == .regular ? min(width * 0.72, 820) : width
+                isRegular ? min(width * 0.72, 820) : width
             }
             .frame(maxWidth: .infinity)
-            .padding(.top, sizeClass == .regular ? 24 : 0)
+            .padding(.top, isRegular ? 24 : 0)
         }
         .scrollDismissesKeyboard(.immediately)
         .background {
@@ -113,6 +121,7 @@ struct NewMatchView: View {
 
 /// Component for the title section of the form to create and configure a new ``Match``
 struct FormSectionTitle: View {
+    @Environment(\.horizontalSizeClass) private var sizeClass
     let text: String
     
     init(_ text: String) {
@@ -121,7 +130,7 @@ struct FormSectionTitle: View {
     
     var body: some View {
         Text(text)
-            .font(.subheadline)
+            .font(sizeClass == .regular ? .headline : .subheadline)
             .fontWeight(.semibold)
             .foregroundStyle(.white)
     }
