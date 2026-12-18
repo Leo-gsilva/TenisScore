@@ -1,12 +1,12 @@
 //
-//  Menager.swift
+//  Manager.swift
 //  TenisScore
 //
 //  Created by Leonardo Gonçalves da Silva on 17/12/26.
 //
 import SwiftUI
 
-struct ScreenMenager: View {
+struct ScreenManager: View {
     
     private var manager: ExternalDisplayManager = ExternalDisplayManager.shared
     
