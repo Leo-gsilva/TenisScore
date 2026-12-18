@@ -14,97 +14,97 @@ struct HomeView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(ThemeStore.self) private var themeStore
-
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    
     @State private var viewModel = HomeViewModel()
     @State private var showDeleteError = false
     @State private var swipedMatchID: UUID?
     @State private var titleCollapseProgress: CGFloat = 0
     @State private var contentBounds: CGRect = .zero
     @State private var titleOriginX: CGFloat = 0
-
+    
     @ScaledMetric(relativeTo: .largeTitle) private var expandedTitleSize: CGFloat = 34
     @ScaledMetric(relativeTo: .headline) private var collapsedTitleSize: CGFloat = 17
-
+    
     private var titleSize: CGFloat {
         expandedTitleSize + (collapsedTitleSize - expandedTitleSize) * titleCollapseProgress
     }
-
+    
     private var repository: MatchRepository {
         MatchRepository(context: context)
     }
-
+    
+    private var isRegular: Bool {
+        sizeClass == .regular
+    }
+    
+    private var gridColumns: [GridItem] {
+        [GridItem(.adaptive(minimum: 300, maximum: 420), spacing: 20, alignment: .top)]
+    }
+    
     private func loadMatches() {
         viewModel.load(from: repository)
     }
-
+    
     var body: some View {
         ScrollView {
-            HStack {
+            VStack(alignment: .leading, spacing: isRegular ? 24 : 16) {
                 Text("Crie novas partidas e acompanhe suas partidas anteriores")
+                    .font(isRegular ? .title3 : .subheadline)
+                    .foregroundStyle(.white.opacity(0.9))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                
+                if viewModel.loadFailed {
+                    ContentUnavailableView {
+                        Label(
+                            "Não foi possível carregar as partidas",
+                            systemImage: "exclamationmark.triangle"
+                        )
+                    } actions: {
+                        Button("Tentar novamente", action: loadMatches)
+                    }
                     .foregroundStyle(.white)
-                Spacer()
-            }
-            .padding(.horizontal)
-            if viewModel.loadFailed {
-                ContentUnavailableView {
-                    Label(
-                        "Não foi possível carregar as partidas",
-                        systemImage: "exclamationmark.triangle"
+                    .padding(.top, 40)
+                } else if viewModel.matches.isEmpty {
+                    ContentUnavailableView(
+                        "Nenhuma partida salva",
+                        systemImage: "tennisball"
                     )
-                } actions: {
-                    Button("Tentar novamente", action: loadMatches)
-                }
-                .foregroundStyle(.white)
-            } else if viewModel.matches.isEmpty {
-                ContentUnavailableView(
-                    "Nenhuma partida salva",
-                    systemImage: "tennisball"
-                )
-                .foregroundStyle(.white)
-            } else {
-                LazyVStack(spacing: 16) {
-                    ForEach(viewModel.matches) { match in
-                        Button {
-                            guard swipedMatchID == nil,
-                                  viewModel.matches.contains(where: { $0 === match }),
-                                  !match.isFinished else { return }
-
-                            router.push(.matchView(match: match))
-                        } label: {
-                            MatchViewComponent(match: match)
-                                .padding(.horizontal)
-                        }
-                        .disabled(match.isFinished)
-                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                            Button(role: .destructive) {
-                                do {
-                                    try withAnimation(
-                                        reduceMotion
-                                            ? nil : .easeInOut(duration: 0.25)
-                                    ) {
-                                        try viewModel.delete(
-                                            match: match,
-                                            from: repository
-                                        )
-                                    }
-                                    swipedMatchID = nil
-                                } catch {
-                                    showDeleteError = true
-                                }
-                            } label: {
-                                Label("Excluir", systemImage: "trash")
-                                    .foregroundStyle(.white)
+                    .foregroundStyle(.white)
+                    .padding(.top, 40)
+                } else {
+                    if isRegular {
+                        LazyVGrid(columns: gridColumns, spacing: 20) {
+                            ForEach(viewModel.matches) { match in
+                                matchCard(for: match)
                             }
-                        } onPresentationChanged: { isPresented in
-                            if isPresented {
-                                swipedMatchID = match.id
-                            } else if swipedMatchID == match.id {
-                                swipedMatchID = nil
+                        }
+                        Text("Inicie um novo jogo tocando no \"+\"")
+                            .font(.body)
+                            .fontWeight(.medium)
+                            .foregroundStyle(.white.opacity(0.9))
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 16)
+                    } else {
+                        LazyVStack(spacing: 16) {
+                            ForEach(viewModel.matches) { match in
+                                matchCard(for: match)
+                                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                        deleteButton(for: match)
+                                    } onPresentationChanged: { isPresented in
+                                        if isPresented {
+                                            swipedMatchID = match.id
+                                        } else if swipedMatchID == match.id {
+                                            swipedMatchID = nil
+                                        }
+                                    }
                             }
                         }
                     }
                 }
             }
+            .padding(.horizontal, isRegular ? 32 : 16)
+            .padding(.bottom, 32)
         }
         .onScrollGeometryChange(for: CGFloat.self) { geometry in
             let offset = geometry.contentOffset.y + geometry.contentInsets.top
@@ -130,7 +130,6 @@ struct HomeView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                 }
-                // Reserve room for the trailing add button and navigation bar margins.
                 .frame(width: max(contentBounds.width - 96, 0))
                 .onGeometryChange(for: CGFloat.self) { geometry in
                     geometry.frame(in: .global).minX
@@ -139,7 +138,7 @@ struct HomeView: View {
                 }
             }
             .sharedBackgroundVisibility(.hidden)
-
+            
             ToolbarItem(placement: .confirmationAction) {
                 Button {
                     router.push(.newMatchView)
@@ -148,7 +147,6 @@ struct HomeView: View {
                 }
             }
         }
-
         .swipeActionsContainer()
         .onAppear(perform: loadMatches)
         .alert(
@@ -167,19 +165,55 @@ struct HomeView: View {
             AppBackgroundImg(Image("\(themeStore.theme.imageName)"))
         }
     }
+    
+    // MARK: - Subviews & Actions
+    
+    @ViewBuilder
+    private func matchCard(for match: Match) -> some View {
+        Button {
+            guard swipedMatchID == nil,
+                  viewModel.matches.contains(where: { $0 === match }),
+                  !match.isFinished else { return }
+            
+            router.push(.matchView(match: match))
+        } label: {
+            MatchViewComponent(match: match)
+        }
+        .buttonStyle(.plain)
+        .contextMenu {
+            if isRegular {
+                deleteButton(for: match)
+            }
+        }
+    }
+    
+    private func deleteButton(for match: Match) -> some View {
+        Button(role: .destructive) {
+            do {
+                try withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
+                    try viewModel.delete(match: match, from: repository)
+                }
+                swipedMatchID = nil
+            } catch {
+                showDeleteError = true
+            }
+        } label: {
+            Label("Excluir", systemImage: "trash")
+        }
+    }
 }
 
 /// Custom modifier for navigation title behavior
 private struct CollapsingTitleLayout: Layout {
     var progress: CGFloat
     var centerX: CGFloat
-
+    
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         guard let title = subviews.first else { return .zero }
         let size = title.sizeThatFits(proposal)
         return CGSize(width: proposal.width ?? size.width, height: size.height)
     }
-
+    
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         guard let title = subviews.first else { return }
         let titleProposal = ProposedViewSize(width: bounds.width, height: bounds.height)

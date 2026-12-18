@@ -7,7 +7,7 @@
 
 import Testing
 import SwiftUI
-@testable import TenisScore
+@testable import LoveTennis
 
 struct TestAppRouter {
     
