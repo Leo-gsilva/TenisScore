@@ -15,7 +15,7 @@ final class ExternalDisplayManager {
     private var activeMatchViewModel: MatchViewModel?
     private var currentRoute: Route?
 
-    private init() {}
+    init() {}
 
     func registerMatchViewModel(_ viewModel: MatchViewModel) {
         activeMatchViewModel = viewModel
