@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct ExternalMatchContainerView: View {
+    @Environment(ThemeStore.self) private var themeStore
+
     let viewModel: MatchViewModel
 
     var body: some View {
@@ -26,7 +28,7 @@ struct ExternalMatchContainerView: View {
             let cardInnerPadding = unit * (isLandscape ? 0.40 : 0.25)
 
             ZStack {
-                AppBackgroundImg(Image(.appBackgroundImg))
+                AppBackgroundImg(Image("\(themeStore.theme.imageName)"))
 
                 VStack(spacing: unit * 0.42) {
                     HStack(alignment: .bottom, spacing: unit * 0.3) {

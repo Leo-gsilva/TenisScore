@@ -9,6 +9,8 @@ import ConfettiSwiftUI
 import SwiftUI
 
 struct ExternalEndStageView: View {
+    @Environment(ThemeStore.self) private var themeStore
+
     let viewModel: MatchViewModel
     let result: StageResult
 
@@ -25,7 +27,8 @@ struct ExternalEndStageView: View {
             let horizontalPadding = isLandscape ? size.width * 0.08 : unit * 0.45
 
             ZStack {
-                AppBackgroundImg(Image(.appBackgroundImg))
+                    AppBackgroundImg(Image("\(themeStore.theme.imageName)"))
+                
 
                 VStack(spacing: unit * 0.36) {
                     ExternalWinnerCard(

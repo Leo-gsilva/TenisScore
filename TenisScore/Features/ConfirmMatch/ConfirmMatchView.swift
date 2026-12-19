@@ -14,6 +14,8 @@ struct ConfirmMatchView: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.modelContext) private var modelContext
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(ThemeStore.self) private var themeStore
+
     
     @State private var showSaveError = false
     @State private var isLandscape = false
@@ -64,7 +66,7 @@ struct ConfirmMatchView: View {
             isLandscape = newValue
         }
         .background {
-            AppBackgroundImg(Image(.appBackgroundImg))
+            AppBackgroundImg(Image("\(themeStore.theme.imageName)"))
         }
         .navigationTitle("Informações da partida")
         .alert("Não foi possível salvar a partida", isPresented: $showSaveError) {

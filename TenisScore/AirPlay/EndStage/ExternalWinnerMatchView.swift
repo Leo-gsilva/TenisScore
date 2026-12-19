@@ -9,6 +9,8 @@ import ConfettiSwiftUI
 import SwiftUI
 
 struct ExternalWinnerMatchView: View {
+    @Environment(ThemeStore.self) private var themeStore
+
     let viewModel: MatchViewModel
     let result: StageResult
 
@@ -132,7 +134,7 @@ struct ExternalWinnerMatchView: View {
             }
 
             ZStack {
-                AppBackgroundImg(Image(.appBackgroundImg))
+                    AppBackgroundImg(Image("\(themeStore.theme.imageName)"))
 
                 Group {
                     if isLandscape {

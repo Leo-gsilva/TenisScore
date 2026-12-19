@@ -6,6 +6,8 @@
 //
 import SwiftUI
 struct ExternalWaitingView: View {
+    @Environment(ThemeStore.self) private var themeStore
+
     
     var body: some View {
         GeometryReader { proxy in
@@ -27,8 +29,7 @@ struct ExternalWaitingView: View {
             .foregroundStyle(.white)
             .frame(width: size.width, height: size.height)
             .background {
-                AppBackgroundImg(Image(.appBackgroundImg))
-                
+                AppBackgroundImg(Image("\(themeStore.theme.imageName)"))
             }
             
         }

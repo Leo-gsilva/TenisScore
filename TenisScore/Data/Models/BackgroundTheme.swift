@@ -15,7 +15,7 @@ enum BackgroundTheme: String, Hashable, CaseIterable, Sendable{
     var imageName: String{
         switch self {
         case .grass:
-            return "AppBackgroundImg"
+            return "grassBackgroundImg"
         case .hard:
             return "hardBackgroundImg"
         case .saibro:
