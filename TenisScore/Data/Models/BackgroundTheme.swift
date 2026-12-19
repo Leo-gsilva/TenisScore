@@ -23,4 +23,26 @@ enum BackgroundTheme: String, Hashable, CaseIterable, Sendable{
         }
     }
     
+    var userName: String{
+        switch self {
+        case .grass:
+            return "Verde"
+        case .hard:
+            return "Azul"
+        case .saibro:
+            return "Laranja"
+        }
+    }
+    
+    var colorName: String{
+        switch self{
+        case .grass:
+            return "TextColorCard"
+        case .hard:
+            return "Team1"
+        case .saibro:
+            return "Team2"
+        }
+        }
+    
 }

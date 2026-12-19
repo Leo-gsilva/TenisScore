@@ -115,29 +115,15 @@ struct HomeView: View {
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                CollapsingTitleLayout(
-                    progress: titleCollapseProgress,
-                    centerX: contentBounds.midX - titleOriginX
-                ) {
-                    HStack(spacing: 8) {
-                        Text("Meus Jogos")
-                            .font(.system(size: titleSize, weight: .bold))
-                        Image(systemName: "sportscourt.fill")
-                            .font(.system(size: titleSize * 0.7))
-                    }
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    CourtThemeOptions()
+                } label: {
+                    Image(systemName: "paintpalette")
                 }
-                .frame(width: max(contentBounds.width - 96, 0))
-                .onGeometryChange(for: CGFloat.self) { geometry in
-                    geometry.frame(in: .global).minX
-                } action: { originX in
-                    titleOriginX = originX
-                }
+                .accessibilityLabel("Alterar fundo da quadra")
+
             }
-            .sharedBackgroundVisibility(.hidden)
             
             ToolbarItem(placement: .confirmationAction) {
                 Button {
