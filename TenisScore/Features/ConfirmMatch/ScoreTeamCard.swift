@@ -39,6 +39,9 @@ struct ScoreTeamCard: View {
                     .minimumScaleFactor(0.8)
                 Text(matchSide.joined(separator: " · "))
                     .foregroundStyle(.white)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+                    .multilineTextAlignment(.center)
             }
             .padding()
         }

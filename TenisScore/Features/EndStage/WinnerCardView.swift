@@ -42,6 +42,9 @@ struct WinnerCardView: View {
                 }
                 Text(result.winner == .a ? "\(match.teamA.joined(separator: " • "))" : "\(match.teamB.joined(separator: " • "))")
                     .foregroundStyle(.text)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+                    .multilineTextAlignment(.center)
                 
                 if match.score.gamesPlayed % 2 == 1 {
                     Text("Troquem o lado da quadra")

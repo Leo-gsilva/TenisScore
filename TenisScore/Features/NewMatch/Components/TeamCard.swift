@@ -126,6 +126,12 @@ struct PlayerRow: View {
         HStack {
             TextField(name, text: $name, prompt: Text(placeholder).foregroundStyle(.secondary))
                 .textInputAutocapitalization(.words)
+                .lineLimit(1)
+                .onChange(of: name) { _, new in
+                    if new.count > 20 {
+                        name = String(new.prefix(20))
+                    }
+                }
             Spacer()
             HStack {
                 Text(teamTitle)
