@@ -9,10 +9,10 @@ import Foundation
 import Observation
 
 ///The struct receive result of match and winer of every stage
-struct StageResult: Hashable {
+nonisolated struct StageResult: Hashable, Sendable {
     
     /// The enum contains games and sets quantity of match
-    enum Stage: Hashable {
+    nonisolated enum Stage: Hashable, Sendable {
         case game(number: Int), set(number: Int), match
     }
     ///Stage of match
