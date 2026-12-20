@@ -34,9 +34,23 @@
           ],
         },
       ],
-    },
-    { "kind": "folder", "path": "TenisScoreTests", "target-membership": [ "LoveTennisTests" ] },
-    {
+    }, {
+      "kind": "folder",
+      "path": "TenisScoreTests",
+      "target-membership": [
+        "LoveTennis",
+        "LoveTennisTests",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "LoveTennis",
+          "exclusions": [
+            "TenisScoreTests.swift",
+            "TestAppRouter.swift",
+          ],
+        },
+      ],
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [
@@ -69,13 +83,13 @@
         "CODE_SIGN_IDENTITY": "Apple Development",
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "2",
-        "DEVELOPMENT_TEAM": "5PRN865UP6",
+        "DEVELOPMENT_TEAM": "H35GUXPUPQ",
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_PREVIEWS": "YES",
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "TenisScore/Info.plist",
-        "INFOPLIST_KEY_CFBundleDisplayName": "LoveTennis",
+        "INFOPLIST_KEY_CFBundleDisplayName": "TenisScore",
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.sports",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]": "YES",
@@ -87,7 +101,7 @@
         "INFOPLIST_KEY_UIStatusBarStyle": "",
         "INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]": "UIStatusBarStyleDefault",
         "INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]": "UIStatusBarStyleDefault",
-        "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown",
         "IPHONEOS_DEPLOYMENT_TARGET": "27",
         "LD_RUNPATH_SEARCH_PATHS": "@executable_path/Frameworks",
         "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]": "@executable_path/../Frameworks",
@@ -105,7 +119,7 @@
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "5.0",
-        "TARGETED_DEVICE_FAMILY": "1",
+        "TARGETED_DEVICE_FAMILY": "1,2",
       },
     }, {
       "name": "LoveTennisTests",
@@ -142,7 +156,7 @@
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "5.0",
         "TARGETED_DEVICE_FAMILY": "1",
-        "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/TenisScore.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TenisScore",
+        "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/LoveTennis.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LoveTennis",
         "VALIDATE_PRODUCT[config=Release]": "YES",
       },
     },
