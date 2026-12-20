@@ -94,6 +94,7 @@ struct ExternalEndStageView: View {
         teamAName: "Time 1",
         teamBName: "Time 2"
     )
+        
     let viewModel = MatchViewModel(match: match)
     let _ = (0..<4).forEach { _ in viewModel.addPoint(.a) }
 

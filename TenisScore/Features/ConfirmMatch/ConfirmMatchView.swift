@@ -118,6 +118,7 @@ struct ConfirmMatchView: View {
             )
         )
         .environment(AppRouter())
+        .environment(ThemeStore())
     }
 }
 
