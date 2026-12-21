@@ -81,9 +81,7 @@ struct MatchView: View {
         } action: { newValue in
             isLandscape = newValue
         }
-        .background {
-            AppBackgroundImg(Image("AppBackgroundImg"))
-        }
+        .courtThemeBackground()
         .navigationTitle("Partida em Andamento")
         .toolbarTitleDisplayMode(isRegular ? .large : .inline)
         .onAppear {

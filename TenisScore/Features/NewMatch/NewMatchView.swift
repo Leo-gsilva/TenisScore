@@ -11,6 +11,8 @@ import SwiftUI
 struct NewMatchView: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(ThemeStore.self) private var themeStore
+
     
     @State private var draft = NewMatchDraft()
     @State private var isLandscape = false
@@ -101,9 +103,7 @@ struct NewMatchView: View {
             isLandscape = newValue
         }
         .scrollDismissesKeyboard(.immediately)
-        .background {
-            AppBackgroundImg(Image(.appBackgroundImg))
-        }
+        .courtThemeBackground()
         .animation(.default, value: draft.format)
         .navigationTitle("Nova partida de Tênis")
         .toolbarTitleDisplayMode(.inlineLarge)

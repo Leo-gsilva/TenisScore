@@ -11,6 +11,8 @@ import SwiftUI
 /// Adapts its icon and typography proportionally to both landscape (`16:9`) and portrait (`9:16`)
 /// external display dimensions.
 struct ExternalWaitingView: View {
+    @Environment(ThemeStore.self) private var themeStore
+
     
     var body: some View {
         GeometryReader { proxy in
@@ -32,8 +34,7 @@ struct ExternalWaitingView: View {
             .foregroundStyle(.white)
             .frame(width: size.width, height: size.height)
             .background {
-                AppBackgroundImg(Image(.appBackgroundImg))
-                
+                AppBackgroundImg(Image("\(themeStore.theme.imageName)"))
             }
             
         }

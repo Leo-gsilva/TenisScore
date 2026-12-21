@@ -1,0 +1,16 @@
+{
+  "images" : [
+    {
+      "filename" : "0 'fundo.svg",
+      "idiom" : "iphone"
+    },
+    {
+      "filename" : "0 'fundo 1.svg",
+      "idiom" : "ipad"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

@@ -8,6 +8,14 @@ import SwiftUI
     /// The router is declared as `@State` so SwiftUI can react to
     /// whenever the navigation state changes.
         @State private var router = AppRouter()
+    
+    
+    /// Stores the selected court background theme.
+    ///
+    /// Injected into both the main navigation hierarchy and ``ScreenManager``
+    /// inside `ExternalNonInteractiveAccessory` so the external AirPlay display
+    /// stays synchronized with the active theme.
+    @State private var themeStore = ThemeStore()
 
     /// This `init()` is to set the largeTitleText and titleTextAttributes to color white
     init() {
@@ -47,8 +55,10 @@ import SwiftUI
                                 )
                 ) {
                     ScreenManager()
+                        .environment(themeStore)
                 }
             }
+            .environment(themeStore)
         }
     }
 }

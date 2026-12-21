@@ -13,6 +13,8 @@ import SwiftUI
 /// game points for both teams, and the current serving team. Layout metrics scale proportionally
 /// to fit both landscape (`16:9`) and portrait (`9:16`) screens.
 struct ExternalMatchContainerView: View {
+    @Environment(ThemeStore.self) private var themeStore
+
     /// The view model providing real-time match scores, player names, serving state, and elapsed time.
     let viewModel: MatchViewModel
 
@@ -32,7 +34,7 @@ struct ExternalMatchContainerView: View {
             let cardInnerPadding = unit * (isLandscape ? 0.40 : 0.25)
 
             ZStack {
-                AppBackgroundImg(Image(.appBackgroundImg))
+                AppBackgroundImg(Image("\(themeStore.theme.imageName)"))
 
                 VStack(spacing: unit * 0.42) {
                     HStack(alignment: .bottom, spacing: unit * 0.3) {
@@ -231,4 +233,5 @@ struct ExternalMatchContainerView: View {
     viewModel.addPoint(.b)
 
     return ExternalMatchContainerView(viewModel: viewModel)
+        .environment(ThemeStore())
 }
