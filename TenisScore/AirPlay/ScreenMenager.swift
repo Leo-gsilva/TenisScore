@@ -6,6 +6,10 @@
 //
 import SwiftUI
 
+/// The root view rendered on an external AirPlay display.
+///
+/// Observes ``ExternalDisplayManager/shared`` and routes each ``ExternalScreen`` state
+/// to its corresponding external display view.
 struct ScreenManager: View {
     
     private var manager: ExternalDisplayManager = ExternalDisplayManager.shared
