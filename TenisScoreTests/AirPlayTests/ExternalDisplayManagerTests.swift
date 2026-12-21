@@ -124,13 +124,11 @@ struct ExternalDisplayManagerTests {
         let (match, viewModel) = makeFixture()
         sut.registerMatchViewModel(viewModel)
         sut.sync(with: .matchView(match: match))
+        sut.sync(with: .homeScreen)
         guard case .waiting = sut.screen else {
             Issue.record("expected waiting, but got \(sut.screen)")
             return
         }
-        
-        sut.sync(with: .homeScreen)
-        
         sut.sync(with: .matchView(match: match))
         guard case .waiting = sut.screen else {
             Issue.record("expected waiting, but got \(sut.screen)")
