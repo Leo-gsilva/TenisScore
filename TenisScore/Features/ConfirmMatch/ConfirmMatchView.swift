@@ -65,14 +65,12 @@ struct ConfirmMatchView: View {
         } action: { newValue in
             isLandscape = newValue
         }
-        .background {
-            AppBackgroundImg(Image("\(themeStore.theme.imageName)"))
-        }
         .navigationTitle("Informações da partida")
         .alert("Não foi possível salvar a partida", isPresented: $showSaveError) {
             Button("OK", role: .cancel) {}
         }
         .toolbarTitleDisplayMode(.inlineLarge)
+        .courtThemeBackground()
     }
     
     /// Primary button that persists the match and navigates to the active scoreboard.

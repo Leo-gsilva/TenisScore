@@ -27,8 +27,6 @@ struct ExternalEndStageView: View {
             let horizontalPadding = isLandscape ? size.width * 0.08 : unit * 0.45
 
             ZStack {
-                    AppBackgroundImg(Image("\(themeStore.theme.imageName)"))
-                
 
                 VStack(spacing: unit * 0.36) {
                     ExternalWinnerCard(
@@ -52,6 +50,7 @@ struct ExternalEndStageView: View {
             )
         }
         .ignoresSafeArea()
+        .courtThemeBackground()
         .onAppear {
             trigger += 1
         }

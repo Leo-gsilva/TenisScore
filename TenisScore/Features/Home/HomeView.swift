@@ -13,7 +13,6 @@ struct HomeView: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(ThemeStore.self) private var themeStore
     @Environment(\.horizontalSizeClass) private var sizeClass
     
     @State private var viewModel = HomeViewModel()
@@ -147,11 +146,8 @@ struct HomeView: View {
         } action: { bounds in
             contentBounds = bounds
         }
-        .background {
-            AppBackgroundImg(Image("\(themeStore.theme.imageName)"))
-        }
+        .courtThemeBackground()
     }
-    
     // MARK: - Subviews & Actions
     
     @ViewBuilder

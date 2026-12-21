@@ -103,9 +103,7 @@ struct NewMatchView: View {
             isLandscape = newValue
         }
         .scrollDismissesKeyboard(.immediately)
-        .background {
-            AppBackgroundImg(Image("\(themeStore.theme.imageName)"))
-        }
+        .courtThemeBackground()
         .animation(.default, value: draft.format)
         .navigationTitle("Nova partida de Tênis")
         .toolbarTitleDisplayMode(.inlineLarge)
