@@ -10,6 +10,10 @@ import SwiftUI
 ///
 /// Observes ``ExternalDisplayManager/shared`` and routes each ``ExternalScreen`` state
 /// to its corresponding external display view.
+///
+/// - Important: Inject a ``ThemeStore`` instance into this view's environment (for example,
+///   inside `ExternalNonInteractiveAccessory` in ``MyApp``), as all external display screens
+///   read it from `@Environment(ThemeStore.self)`.
 struct ScreenManager: View {
     
     private var manager: ExternalDisplayManager = ExternalDisplayManager.shared

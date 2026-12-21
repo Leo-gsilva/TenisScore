@@ -233,4 +233,5 @@ struct ExternalMatchContainerView: View {
     viewModel.addPoint(.b)
 
     return ExternalMatchContainerView(viewModel: viewModel)
+        .environment(ThemeStore())
 }

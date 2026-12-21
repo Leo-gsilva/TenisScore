@@ -10,7 +10,12 @@ import SwiftUI
         @State private var router = AppRouter()
     
     
-        @State private var themeStore = ThemeStore()
+    /// Stores the selected court background theme.
+    ///
+    /// Injected into both the main navigation hierarchy and ``ScreenManager``
+    /// inside `ExternalNonInteractiveAccessory` so the external AirPlay display
+    /// stays synchronized with the active theme.
+    @State private var themeStore = ThemeStore()
 
     /// This `init()` is to set the largeTitleText and titleTextAttributes to color white
     init() {
@@ -38,7 +43,6 @@ import SwiftUI
                 }
             }
             .environment(router)
-            .environment(themeStore)
             .modelContainer(Persistence.container)
             .onChange(of: router.path) { _, newPath in
                 ExternalDisplayManager.shared.sync(with: newPath.last)
@@ -51,8 +55,10 @@ import SwiftUI
                                 )
                 ) {
                     ScreenManager()
+                        .environment(themeStore)
                 }
             }
+            .environment(themeStore)
         }
     }
 }
