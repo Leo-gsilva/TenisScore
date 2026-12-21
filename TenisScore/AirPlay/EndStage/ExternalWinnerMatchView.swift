@@ -8,10 +8,19 @@
 import ConfettiSwiftUI
 import SwiftUI
 
+/// Final summary screen presented on the external AirPlay display once a match concludes.
+///
+/// Displays a trophy winner banner alongside the final set-by-set scoreboard and total match
+/// duration, triggering a confetti animation on appearance. Automatically switches to a compact
+/// layout when more than three sets were played, and adapts between horizontal (landscape) and
+/// vertical (portrait) orientations.
 struct ExternalWinnerMatchView: View {
     @Environment(ThemeStore.self) private var themeStore
 
+    /// The view model supplying the final winner, completed set scores, player names, and match duration.
     let viewModel: MatchViewModel
+
+    /// The final match stage result used as a fallback winner source when needed.
     let result: StageResult
 
     @State private var trigger: Int = 0
@@ -176,6 +185,7 @@ struct ExternalWinnerMatchView: View {
         }
     }
 
+    /// Builds a team row showing team details alongside games won in each completed set.
     private func teamRow(
         side: Side,
         sets: [Score.SetScore],

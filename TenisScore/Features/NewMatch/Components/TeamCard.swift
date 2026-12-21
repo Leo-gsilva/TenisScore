@@ -6,6 +6,20 @@
 //
 
 import SwiftUI
+import UniformTypeIdentifiers
+
+nonisolated struct PlayerDragItem: Codable, Transferable{
+    let side: Side
+    let index: Int
+    
+    static var transferRepresentation: some TransferRepresentation {
+        CodableRepresentation(contentType: .playerSlot)
+    }
+}
+
+extension UTType {
+    static let playerSlot = UTType(exportedAs: "brito.vinicius.raposa.tennis.player-slot")
+}
 
 /// A view with all the team form components
 struct TeamFields: View {
@@ -50,34 +64,29 @@ struct TeamFields: View {
         .animation(.snappy(duration: 0.25), value: draft.format)
     }
 
-    private func move(_ dragged: String?, toTeam targetTeam: Side, index targetIndex: Int) -> Bool {
-        guard let dragged else { return false }
+    private func move(_ item: PlayerDragItem?, toTeam target: Side, index targetIndex: Int) -> Bool {
+        guard let item else { return false }
+        // Soltou no mesmo lugar de onde saiu
+        guard !(item.side == target && item.index == targetIndex) else { return false }
 
-        if let sourceIndex = draft.teamA.firstIndex(of: dragged) {
-            if targetTeam == .a {
-                guard sourceIndex != targetIndex else { return false }
-                draft.teamA.swapAt(sourceIndex, targetIndex)
-            } else {
-                let temp = draft.teamB[targetIndex]
-                draft.teamB[targetIndex] = draft.teamA[sourceIndex]
-                draft.teamA[sourceIndex] = temp
-            }
-            return true
+        let source = name(item.side, item.index)
+        let destination = name(target, targetIndex)
+
+        setName(destination, item.side, item.index)
+        setName(source, target, targetIndex)
+        return true
+    }
+
+    private func name(_ side: Side, _ index: Int) -> String {
+        side == .a ? draft.teamA[index] : draft.teamB[index]
+    }
+
+    private func setName(_ value: String, _ side: Side, _ index: Int) {
+        if side == .a {
+            draft.teamA[index] = value
+        } else {
+            draft.teamB[index] = value
         }
-
-        if let sourceIndex = draft.teamB.firstIndex(of: dragged) {
-            if targetTeam == .b {
-                guard sourceIndex != targetIndex else { return false }
-                draft.teamB.swapAt(sourceIndex, targetIndex)
-            } else {
-                let temp = draft.teamA[targetIndex]
-                draft.teamA[targetIndex] = draft.teamB[sourceIndex]
-                draft.teamB[sourceIndex] = temp
-            }
-            return true
-        }
-
-        return false
     }
 }
 
@@ -89,7 +98,7 @@ struct TeamCard: View {
     @Binding var players: [String]
     let count: Int
     let side: Side
-    let onMove: (String?, Side, Int) -> Bool
+    let onMove: (PlayerDragItem?, Side, Int) -> Bool
 
     var body: some View {
         VStack(spacing: 0) {
@@ -99,11 +108,11 @@ struct TeamCard: View {
                     PlayerRow(
                         name: $players[index],
                         placeholder: "Jogador \(index + 1) (opcional)",
-                        teamTitle: title, color: color, icon: icon
+                        teamTitle: title, color: color, icon: icon, side: side, index: index
                     )
                 }
                 .transition(.opacity)
-                .dropDestination(for: String.self) { items, _ in
+                .dropDestination(for: PlayerDragItem.self) { items, _ in
                     onMove(items.first, side, index)
                 }
             }
@@ -121,11 +130,20 @@ struct PlayerRow: View {
     let teamTitle: String
     let color: Color
     let icon: String
+    let side: Side
+    let index: Int
 
+    private let maxNameLength = 20
     var body: some View {
         HStack {
             TextField(name, text: $name, prompt: Text(placeholder).foregroundStyle(.secondary))
                 .textInputAutocapitalization(.words)
+                .lineLimit(1)
+                .onChange(of: name) { _, newValue in
+                    if newValue.count > maxNameLength {
+                        name = String(newValue.prefix(maxNameLength))
+                    }
+                }
             Spacer()
             HStack {
                 Text(teamTitle)
@@ -137,9 +155,15 @@ struct PlayerRow: View {
             .padding(.vertical, 4)
             .background(.white.opacity(0.7), in: .capsule)
             Image(systemName: "line.3.horizontal")
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+                .draggable(PlayerDragItem(side: side, index: index)){
+                    Text(name.isEmpty ? placeholder : name)
+                        .padding(8)
+                        .background(.white, in: .capsule)
+                }
                 
         }
-        .draggable(name)
         .padding(.vertical, 14)
     }
 

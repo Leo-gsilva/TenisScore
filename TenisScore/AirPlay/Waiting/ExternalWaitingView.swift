@@ -5,6 +5,11 @@
 //  Created by Leonardo Gonçalves da Silva on 17/12/26.
 //
 import SwiftUI
+
+/// Standby screen shown on the external AirPlay display while no match is in progress.
+///
+/// Adapts its icon and typography proportionally to both landscape (`16:9`) and portrait (`9:16`)
+/// external display dimensions.
 struct ExternalWaitingView: View {
     @Environment(ThemeStore.self) private var themeStore
 

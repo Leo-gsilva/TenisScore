@@ -7,9 +7,15 @@
 
 import SwiftUI
 
+/// Live scoreboard view presented on the external AirPlay display during an active match.
+///
+/// Displays the match status, a live elapsed timer updated every second, sets, games, current
+/// game points for both teams, and the current serving team. Layout metrics scale proportionally
+/// to fit both landscape (`16:9`) and portrait (`9:16`) screens.
 struct ExternalMatchContainerView: View {
     @Environment(ThemeStore.self) private var themeStore
 
+    /// The view model providing real-time match scores, player names, serving state, and elapsed time.
     let viewModel: MatchViewModel
 
     var body: some View {
@@ -147,6 +153,7 @@ struct ExternalMatchContainerView: View {
         .ignoresSafeArea()
     }
 
+    /// Builds a single team row displaying team info, sets, games, and highlighted game points.
     private func teamRow(
         side: Side,
         isLandscape: Bool,
