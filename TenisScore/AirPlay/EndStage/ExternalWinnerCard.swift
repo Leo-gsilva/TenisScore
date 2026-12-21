@@ -6,9 +6,18 @@
 //
 import SwiftUI
 
+/// Card component displaying the winner of a completed game or set on the external display.
+///
+/// Shows the winning team's name and players styled in their team color, and conditionally
+/// displays a court side-switch reminder when ``MatchViewModel/shouldSwitchSides`` is `true`.
 struct ExternalWinnerCard: View {
+    /// The view model providing team names, player lists, and side-switch rules.
     let viewModel: MatchViewModel
+
+    /// The completed stage result identifying the winning side.
     let result: StageResult
+
+    /// The proportional layout unit derived from the external screen dimensions. Defaults to `60`.
     var unit: CGFloat = 60
 
     var body: some View {
