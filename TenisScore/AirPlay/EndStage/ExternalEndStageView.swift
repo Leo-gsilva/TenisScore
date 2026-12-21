@@ -5,13 +5,12 @@
 //  Created by Leonardo Gonçalves da Silva on 17/12/26.
 //
 
-import ConfettiSwiftUI
 import SwiftUI
 
 /// Celebration screen presented on the external AirPlay display when a game or set ends.
 ///
-/// Combines ``ExternalWinnerCard`` with a confetti animation triggered on appearance and a capsule
-/// indicator showing which team serves in the next game.
+/// Combines ``ExternalWinnerCard`` with a capsule indicator showing which team serves
+/// in the next game.
 struct ExternalEndStageView: View {
     @Environment(ThemeStore.self) private var themeStore
 
@@ -20,8 +19,6 @@ struct ExternalEndStageView: View {
 
     /// The outcome of the completed game or set, including the winning side.
     let result: StageResult
-
-    @State private var trigger: Int = 0
 
     var body: some View {
         GeometryReader { proxy in
@@ -48,19 +45,9 @@ struct ExternalEndStageView: View {
                 .padding(.vertical, unit * 0.4)
                 .frame(width: size.width, height: size.height)
             }
-            .confettiCannon(
-                trigger: $trigger,
-                num: 500,
-                confettiSize: max(10, unit * 0.16),
-                rainHeight: size.height,
-                radius: max(size.width, size.height) * 0.45
-            )
         }
         .ignoresSafeArea()
         .courtThemeBackground()
-        .onAppear {
-            trigger += 1
-        }
     }
 
     /// Builds the pill indicator displaying which team serves in the next game.
@@ -109,4 +96,5 @@ struct ExternalEndStageView: View {
         viewModel: viewModel,
         result: StageResult(stage: .game(number: 1), winner: .a)
     )
+    .environment(ThemeStore())
 }

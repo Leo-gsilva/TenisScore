@@ -5,15 +5,13 @@
 //  Created by Leonardo Gonçalves da Silva on 18/12/26.
 //
 
-import ConfettiSwiftUI
 import SwiftUI
 
 /// Final summary screen presented on the external AirPlay display once a match concludes.
 ///
 /// Displays a trophy winner banner alongside the final set-by-set scoreboard and total match
-/// duration, triggering a confetti animation on appearance. Automatically switches to a compact
-/// layout when more than three sets were played, and adapts between horizontal (landscape) and
-/// vertical (portrait) orientations.
+/// duration. Automatically switches to a compact layout when more than three sets were played,
+/// and adapts between horizontal (landscape) and vertical (portrait) orientations.
 struct ExternalWinnerMatchView: View {
     @Environment(ThemeStore.self) private var themeStore
 
@@ -22,8 +20,6 @@ struct ExternalWinnerMatchView: View {
 
     /// The final match stage result used as a fallback winner source when needed.
     let result: StageResult
-
-    @State private var trigger: Int = 0
 
     var body: some View {
         let winner = viewModel.winner ?? result.winner
@@ -171,18 +167,8 @@ struct ExternalWinnerMatchView: View {
                 .padding(.vertical, unit * 0.45)
                 .frame(width: size.width, height: size.height)
             }
-            .confettiCannon(
-                trigger: $trigger,
-                num: 500,
-                confettiSize: max(10, unit * 0.16),
-                rainHeight: size.height,
-                radius: max(size.width, size.height) * 0.45
-            )
         }
         .ignoresSafeArea()
-        .onAppear {
-            trigger += 1
-        }
     }
 
     /// Builds a team row showing team details alongside games won in each completed set.
@@ -254,6 +240,7 @@ struct ExternalWinnerMatchView: View {
         viewModel: viewModel,
         result: StageResult(stage: .match, winner: .a)
     )
+    .environment(ThemeStore())
 }
 
 #Preview("5 Sets", traits: .landscapeLeft) {
@@ -276,4 +263,5 @@ struct ExternalWinnerMatchView: View {
         viewModel: viewModel,
         result: StageResult(stage: .match, winner: .a)
     )
+    .environment(ThemeStore())
 }
