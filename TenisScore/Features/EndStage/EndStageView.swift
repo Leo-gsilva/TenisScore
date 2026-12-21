@@ -32,8 +32,6 @@ struct EndStageView: View {
     
     var body: some View {
         ZStack {
-            AppBackgroundImg(Image("AppBackgroundImg"))
-            
             VStack(spacing: useWideLayout ? 36 : (isRegular ? 28 : 16)) {
                 Spacer(minLength: 0)
                 
@@ -78,6 +76,7 @@ struct EndStageView: View {
         .onAppear {
             trigger += 40
         }
+        .courtThemeBackground()
     }
     
     /// Primary action button to return to the matches list or advance to the next game.

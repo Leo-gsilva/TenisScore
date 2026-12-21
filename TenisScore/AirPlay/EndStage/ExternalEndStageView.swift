@@ -13,6 +13,8 @@ import SwiftUI
 /// Combines ``ExternalWinnerCard`` with a confetti animation triggered on appearance and a capsule
 /// indicator showing which team serves in the next game.
 struct ExternalEndStageView: View {
+    @Environment(ThemeStore.self) private var themeStore
+
     /// The view model providing team details, serving state, and side-switch status.
     let viewModel: MatchViewModel
 
@@ -32,7 +34,6 @@ struct ExternalEndStageView: View {
             let horizontalPadding = isLandscape ? size.width * 0.08 : unit * 0.45
 
             ZStack {
-                AppBackgroundImg(Image(.appBackgroundImg))
 
                 VStack(spacing: unit * 0.36) {
                     ExternalWinnerCard(
@@ -56,6 +57,7 @@ struct ExternalEndStageView: View {
             )
         }
         .ignoresSafeArea()
+        .courtThemeBackground()
         .onAppear {
             trigger += 1
         }
@@ -99,6 +101,7 @@ struct ExternalEndStageView: View {
         teamAName: "Time 1",
         teamBName: "Time 2"
     )
+        
     let viewModel = MatchViewModel(match: match)
     let _ = (0..<4).forEach { _ in viewModel.addPoint(.a) }
 

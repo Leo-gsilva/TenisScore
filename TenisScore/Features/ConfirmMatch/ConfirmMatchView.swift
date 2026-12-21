@@ -14,6 +14,8 @@ struct ConfirmMatchView: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.modelContext) private var modelContext
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(ThemeStore.self) private var themeStore
+
     
     @State private var showSaveError = false
     @State private var isLandscape = false
@@ -63,14 +65,12 @@ struct ConfirmMatchView: View {
         } action: { newValue in
             isLandscape = newValue
         }
-        .background {
-            AppBackgroundImg(Image(.appBackgroundImg))
-        }
         .navigationTitle("Informações da partida")
         .alert("Não foi possível salvar a partida", isPresented: $showSaveError) {
             Button("OK", role: .cancel) {}
         }
         .toolbarTitleDisplayMode(.inlineLarge)
+        .courtThemeBackground()
     }
     
     /// Primary button that persists the match and navigates to the active scoreboard.
@@ -116,6 +116,7 @@ struct ConfirmMatchView: View {
             )
         )
         .environment(AppRouter())
+        .environment(ThemeStore())
     }
 }
 

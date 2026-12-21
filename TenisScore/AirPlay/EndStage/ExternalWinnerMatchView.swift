@@ -15,6 +15,8 @@ import SwiftUI
 /// layout when more than three sets were played, and adapts between horizontal (landscape) and
 /// vertical (portrait) orientations.
 struct ExternalWinnerMatchView: View {
+    @Environment(ThemeStore.self) private var themeStore
+
     /// The view model supplying the final winner, completed set scores, player names, and match duration.
     let viewModel: MatchViewModel
 
@@ -141,7 +143,7 @@ struct ExternalWinnerMatchView: View {
             }
 
             ZStack {
-                AppBackgroundImg(Image(.appBackgroundImg))
+                    AppBackgroundImg(Image("\(themeStore.theme.imageName)"))
 
                 Group {
                     if isLandscape {
